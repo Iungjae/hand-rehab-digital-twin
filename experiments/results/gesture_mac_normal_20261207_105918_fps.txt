@@ -1,0 +1,1 @@
+env=mac mode=normal fps=29.9 frames=2164

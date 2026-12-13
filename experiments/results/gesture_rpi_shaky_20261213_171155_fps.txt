@@ -1,0 +1,1 @@
+env=rpi mode=shaky fps=26.5 frames=2882

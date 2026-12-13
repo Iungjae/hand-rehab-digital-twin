@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "allow_edit": true,
+  "plugins": [],
+  "columns": 3,
+  "datasources": [
+    {
+      "name": "hand gesture",
+      "type": "JSON",
+      "settings": {
+        "url": "http://localhost:7579/Mobius/iungjae_demo/hand_gesture/la",
+        "use_thingproxy": false,
+        "refresh": 1,
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json"
+          },
+          {
+            "name": "X-M2M-RI",
+            "value": "12345"
+          },
+          {
+            "name": "X-M2M-Origin",
+            "value": "Siungjae_demo"
+          }
+        ]
+      }
+    },
+    {
+      "name": "exercise log",
+      "type": "JSON",
+      "settings": {
+        "url": "http://localhost:7579/Mobius/iungjae_demo/exercise_log/la",
+        "use_thingproxy": false,
+        "refresh": 1,
+        "method": "GET",
+        "headers": [
+          {
+            "name": "Accept",
+            "value": "application/json"
+          },
+          {
+            "name": "X-M2M-RI",
+            "value": "12345"
+          },
+          {
+            "name": "X-M2M-Origin",
+            "value": "Siungjae_demo"
+          }
+        ]
+      }
+    }
+  ],
+  "panes": [
+    {
+      "title": "손 인식 (실시간)",
+      "col": {
+        "3": 1
+      },
+      "row": {
+        "3": 1
+      },
+      "col_width": 1,
+      "widgets": [
+        {
+          "type": "text_widget",
+          "settings": {
+            "title": "지금 인식된 제스처",
+            "size": "big",
+            "value": "datasources[\"hand gesture\"][\"m2m:cin\"][\"con\"]",
+            "sparkline": false,
+            "animate": true,
+            "units": ""
+          }
+        }
+      ]
+    },
+    {
+      "title": "최근 실행된 동작",
+      "col": {
+        "3": 1
+      },
+      "row": {
+        "3": 5
+      },
+      "col_width": 1,
+      "widgets": [
+        {
+          "type": "text_widget",
+          "settings": {
+            "title": "동작",
+            "size": "big",
+            "value": "datasources[\"exercise log\"][\"m2m:cin\"][\"con\"][\"name\"]",
+            "sparkline": false,
+            "animate": true,
+            "units": ""
+          }
+        },
+        {
+          "type": "text_widget",
+          "settings": {
+            "title": "제스처",
+            "size": "regular",
+            "value": "datasources[\"exercise log\"][\"m2m:cin\"][\"con\"][\"gesture\"]",
+            "sparkline": false,
+            "animate": true,
+            "units": ""
+          }
+        }
+      ]
+    },
+    {
+      "title": "운동 횟수 (이번 세션)",
+      "col": {
+        "3": 2
+      },
+      "row": {
+        "3": 1
+      },
+      "col_width": 1,
+      "widgets": [
+        {
+          "type": "text_widget",
+          "settings": {
+            "title": "전체",
+            "size": "big",
+            "value": "datasources[\"exercise log\"][\"m2m:cin\"][\"con\"][\"total\"]",
+            "sparkline": true,
+            "animate": true,
+            "units": "회"
+          }
+        },
+        {
+          "type": "text_widget",
+          "settings": {
+            "title": "걷기 (검지)",
+            "size": "regular",
+            "value": "datasources[\"exercise log\"][\"m2m:cin\"][\"con\"][\"counts\"][\"walk\"]",
+            "sparkline": false,
+            "animate": true,
+            "units": "회"
+          }
+        },
+        {
+          "type": "text_widget",
+          "settings": {
+            "title": "점프 (브이)",
+            "size": "regular",
+            "value": "datasources[\"exercise log\"][\"m2m:cin\"][\"con\"][\"counts\"][\"jump\"]",
+            "sparkline": false,
+            "animate": true,
+            "units": "회"
+          }
+        },
+        {
+          "type": "text_widget",
+          "settings": {
+            "title": "블록 놓기 (주먹)",
+            "size": "regular",
+            "value": "datasources[\"exercise log\"][\"m2m:cin\"][\"con\"][\"counts\"][\"place\"]",
+            "sparkline": false,
+            "animate": true,
+            "units": "회"
+          }
+        },
+        {
+          "type": "text_widget",
+          "settings": {
+            "title": "왼쪽 회전 (손목 왼쪽)",
+            "size": "regular",
+            "value": "datasources[\"exercise log\"][\"m2m:cin\"][\"con\"][\"counts\"][\"turn_left\"]",
+            "sparkline": false,
+            "animate": true,
+            "units": "회"
+          }
+        },
+        {
+          "type": "text_widget",
+          "settings": {
+            "title": "오른쪽 회전 (손목 오른쪽)",
+            "size": "regular",
+            "value": "datasources[\"exercise log\"][\"m2m:cin\"][\"con\"][\"counts\"][\"turn_right\"]",
+            "sparkline": false,
+            "animate": true,
+            "units": "회"
+          }
+        },
+        {
+          "type": "text_widget",
+          "settings": {
+            "title": "멈춤 (손바닥)",
+            "size": "regular",
+            "value": "datasources[\"exercise log\"][\"m2m:cin\"][\"con\"][\"counts\"][\"stop\"]",
+            "sparkline": false,
+            "animate": true,
+            "units": "회"
+          }
+        }
+      ]
+    },
+    {
+      "title": "코스 기록",
+      "col": {
+        "3": 3
+      },
+      "row": {
+        "3": 1
+      },
+      "col_width": 1,
+      "widgets": [
+        {
+          "type": "text_widget",
+          "settings": {
+            "title": "마지막 완주 시간",
+            "size": "big",
+            "value": "datasources[\"exercise log\"][\"m2m:cin\"][\"con\"][\"last_finish\"]",
+            "sparkline": false,
+            "animate": true,
+            "units": "초"
+          }
+        },
+        {
+          "type": "text_widget",
+          "settings": {
+            "title": "완주 횟수",
+            "size": "regular",
+            "value": "datasources[\"exercise log\"][\"m2m:cin\"][\"con\"][\"counts\"][\"finish\"]",
+            "sparkline": false,
+            "animate": true,
+            "units": "회"
+          }
+        }
+      ]
+    }
+  ]
+}

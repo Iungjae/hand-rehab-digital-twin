@@ -1,0 +1,1 @@
+env=rpi mode=normal fps=27.7 frames=4008
