@@ -73,7 +73,7 @@ flowchart LR
 | 장비 | 프로그램 |
 |---|---|
 | Raspberry Pi 5 | Debian 13, Python 3.11.9, Node.js 24, MediaPipe 1.2.3, USB 웹캠 |
-| PC (Mac) | Mobius 2.5.12, MySQL 8.0, Mosquitto 2.0, Python 3.13 |
+| PC (Mac) | Mobius 2.4.36, MySQL 8.0, Mosquitto 2.1.2, Python 3.13 |
 | Minecraft | Spigot 26.3 + RaspberryJuice 1.12.1 (포트 4711) |
 
 ## 설치
